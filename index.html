@@ -1,42 +1,21 @@
----
-layout: default
----
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">欢迎来到Sakurday的个人主页!<span></span></h1>
-    <p>此站点正在使用 Jekyll 重构，之前的内容正在一步步迁移</p>
-    <p><a href="./old_backup/index.html">Old website backup</a></p>
-  </div>
-</section>
+<!doctype html>
 
-<section class="articles" id="articles" aria-labelledby="articles-title">
-  <div class="section-heading">
-    <div>
-      <h2 id="articles-title">文章们</h2>
-    </div>
-    <span class="article-count">{{ site.posts.size }} 篇文章</span>
-  </div>
-  <div class="post-grid">
-    {% for post in site.posts %}
-    {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
-    <article class="post-card">
-      <a class="post-link" href="{{ post.url | relative_url }}" aria-labelledby="post-title-{{ forloop.index }}">
-        <md-ripple aria-hidden="true"></md-ripple>
-        <md-focus-ring aria-hidden="true"></md-focus-ring>
-        <div class="card-top">
-          <span class="card-icon"><svg aria-hidden="true"><use href="#{{ post.icon | default: 'note' | escape }}"></use></svg></span>
-          {% if post.topic %}<span class="topic-label">{{ post.topic | escape }}</span>{% endif %}
-        </div>
-        <h3 id="post-title-{{ forloop.index }}">{{ post.title | escape }}</h3>
-        <p>{{ summary | truncate: 105 | escape }}</p>
-        <div class="card-bottom">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-          <span class="card-arrow"><svg aria-hidden="true"><use href="#arrow-right"></use></svg></span>
-        </div>
-      </a>
-    </article>
-    {% else %}
-    <p class="empty">还没有文章，欢迎之后再来。</p>
-    {% endfor %}
-  </div>
-</section>
+<html lang="en-US">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>My test page</title>
+	</head>
+
+	<body>
+		<h1>Important Notice</h1>
+		<p>我正在学习 HTML 和 CSS，这样我就可以完全手搓出属于我的网页。我并不想依赖 AI，因为 AI 做不出满意的效果，而且我最近对 AI 创造的任何视觉物体很抵触。等待我学习完后，我会一步步完善这个网页的！</p>
+		<p>I am learning HTML and CSS because i want to build my website without AI, and i hate AI generated visual items. I will update my website later.</p>
+		<p>尽管这属于古法编程，有些人可能会嘲讽古法编程，但是我爱这样做</p>
+		<p>Someone may say it is ancient and useless but i love writing code myself.</p>
+		<h1>Why?</h1>
+		<p>在最近我浏览了一些很令我惊叹的个人介绍页，比如音乐人原口沙輔的网站(https://sasukeharaguchi.com/)。我认为个人介绍不应该交由 AI 完成，网站本身的艺术设计在一定程度上也代表了制作人本身。
+		<p>Recently i visited some awesome personal website. For example, the website of famous musician Sasuke Haraguchi (https://sasukeharaguchi.com/). In my opinion, the design of personal website can reflect the creator itself, so it cannot be designed by AI.
+	</body>
+</html>
